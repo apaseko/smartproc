@@ -1,0 +1,7 @@
+C:\Users\Paseka_Anton\Desktop\SmartProc\obj\Debug\SmartProc.csproj.AssemblyReference.cache
+C:\Users\Paseka_Anton\Desktop\SmartProc\obj\Debug\SmartProc.csproj.CoreCompileInputs.cache
+C:\Users\Paseka_Anton\Desktop\SmartProc\bin\SmartProc.dll
+C:\Users\Paseka_Anton\Desktop\SmartProc\bin\SmartProc.pdb
+C:\Users\Paseka_Anton\Desktop\SmartProc\obj\Debug\SmartProc.dll
+C:\Users\Paseka_Anton\Desktop\SmartProc\obj\Debug\SmartProc.pdb
+C:\Users\Paseka_Anton\Desktop\SmartProc\bin\SmartProc.dll.config

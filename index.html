@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartProc — Управление пользователями</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=1.0.2">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header__inner">
+            <div class="header__brand">
+                <span class="header__logo">SP</span>
+                <div class="header__title">
+                    <h1>SmartProc</h1>
+                    <span class="header__subtitle">Панель управления пользователями</span>
+                </div>
+            </div>
+            <button class="btn btn--primary btn--lg" id="btnOpenModal" aria-label="Добавить пользователя">
+                <span class="btn__icon">+</span> Новый пользователь
+            </button>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="toolbar">
+            <div class="search">
+                <span class="search__icon">⌕</span>
+                <input type="text" class="search__input" id="searchInput" placeholder="Поиск по имени или email…" autocomplete="off">
+            </div>
+            <div class="stats" id="statsBar">
+                <span class="stats__item">Всего: <strong id="totalCount">0</strong></span>
+            </div>
+        </section>
+
+        <section class="table-wrap">
+            <table class="table" id="userTable">
+                <thead>
+                    <tr>
+                        <th class="table__th--narrow">ID</th>
+                        <th>Имя</th>
+                        <th>Фамилия</th>
+                        <th>Возраст</th>
+                        <th>Email</th>
+                        <th class="table__th--actions">Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="userTableBody">
+                </tbody>
+            </table>
+            <div class="empty-state" id="emptyState" style="display:none;">
+                <div class="empty-state__icon">👤</div>
+                <h3>Пользователи не найдены</h3>
+                <p>Создайте первого пользователя или измените запрос</p>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" role="dialog" aria-modal="true">
+            <div class="modal__header">
+                <h2 id="modalTitle">Новый пользователь</h2>
+                <button class="modal__close" id="btnCloseModal" aria-label="Закрыть">&times;</button>
+            </div>
+            <form id="userForm" novalidate>
+                <input type="hidden" id="userId">
+                <div class="form-group">
+                    <label for="userFirstName" class="form-label">Имя</label>
+                    <input type="text" class="form-input" id="userFirstName" placeholder="Введите имя" required autocomplete="off">
+                    <span class="form-error" id="errFirstName"></span>
+                </div>
+                <div class="form-group">
+                    <label for="userLastName" class="form-label">Фамилия</label>
+                    <input type="text" class="form-input" id="userLastName" placeholder="Введите фамилию" required autocomplete="off">
+                    <span class="form-error" id="errLastName"></span>
+                </div>
+                <div class="form-group">
+                    <label for="userAge" class="form-label">Возраст</label>
+                    <input type="number" class="form-input" id="userAge" placeholder="Введите возраст" required min="1" max="120" autocomplete="off">
+                    <span class="form-error" id="errAge"></span>
+                </div>
+                <div class="form-group">
+                    <label for="userEmail" class="form-label">Email</label>
+                    <input type="email" class="form-input" id="userEmail" placeholder="example@mail.com" required autocomplete="off">
+                    <span class="form-error" id="errEmail"></span>
+                </div>
+                <div class="modal__footer">
+                    <button type="button" class="btn btn--ghost" id="btnCancel">Отмена</button>
+                    <button type="submit" class="btn btn--primary btn--lg" id="btnSubmit">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js?v=1.0.2"></script>
+</body>
+</html>
